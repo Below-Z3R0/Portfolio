@@ -48,3 +48,5 @@ __pycache__/
 # Graphify cache artifacts (el output principal ya esta trackeado)
 docs/graph/graphify-out/cache/
 docs/graph/graphify-out/.graphify_semantic_marker
+
+docs/graph/graphify-out/
