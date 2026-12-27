@@ -57,9 +57,9 @@ verified_with: minimax-m3
 # Regenerar el grafo
 cd ~/Documents/Github/Portfolio-v2/portfolio-v2
 source .venv/bin/activate
-graphify extract src/ --out docs/graph/
-graphify cluster-only docs/graph/
-python3 docs/graph/restore-theming-edges.py
+graphify extract src/ --out docs/graphify/
+graphify cluster-only docs/graphify/
+python3 docs/graphify/restore-theming-edges.py
 ```
 
 Output:

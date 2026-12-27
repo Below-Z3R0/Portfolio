@@ -497,7 +497,7 @@ Mismo tratamiento para el otro throw (metadata):
 throw new Error(`[${failId}] ${result.error.issues[0]?.message}`);
 ```
 
-#### Cambio 3 — `docs/05-issues/issues.md`
+#### Cambio 3 — `docs/issues.md`
 
 Marcar issues #4 y #5 como DONE con resumen de este plan. Agregar nueva issue #030 "Aplicar plan de errores legibles en prod" referenciando este doc.
 
@@ -519,7 +519,7 @@ Nueva entrada `[0.1.2]` con bullets `Fixed: mensajes de error en prod muestran d
 | --------------------------- | -------------------------------------- |
 | `src/app/error.tsx`         | patch (no rewrite)                     |
 | `src/services/data/site.ts` | patch (agregar failId al log + throw)  |
-| `docs/05-issues/issues.md`  | marcar #4 + #5 como DONE, agregar #030 |
+| `docs/issues.md`  | marcar #4 + #5 como DONE, agregar #030 |
 | `CHANGELOG.md`              | nueva entrada `[0.1.2]`                |
 
 ### 🔭 Posibles ampliaciones (fuera del scope mínimo)

@@ -472,7 +472,7 @@ Si `?lang=xx` no existe en la BD, el RPC devuelve `{}` para `content` y el loop 
 - ADR-019: page.tsx como único orquestador de queries
 - ADR-013: Tipado automático con `supabase gen types`
 - ADR-012: Zod para el shape de content jsonb
-- ADR-024: get_site_payload RPC vs Promise.all (nuevo, ver `04-decisions/`)
+- ADR-024: get_site_payload RPC vs Promise.all (nuevo, ver `decisions/`)
 
 ## Próximo paso
 

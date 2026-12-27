@@ -523,8 +523,8 @@ Cuando agregues una paleta nueva o cambies convenciones, **regenerá** el grafo:
 ```bash
 cd ~/Documents/Github/Portfolio-v2
 source .venv/bin/activate
-graphify extract src/ --out docs/graph/
-graphify cluster-only docs/graph/
+graphify extract src/ --out docs/graphify/
+graphify cluster-only docs/graphify/
 ```
 
 Y si tenés nuevos edges manuales, mantener este script como referencia en `loop-deep.md`.

@@ -423,4 +423,4 @@ Este proyecto usa Rosepine. La paleta oficial viene del proyecto Noctalia shell.
 - [[learning/frontend/css/themes/themes-css-variables-vite.md]] — patrón equivalente para SPA pura
 - [[learning/frontend/css/colors/color-palette-catalog]] — de dónde sacar paletas nuevas
 - [[learning/projects/portfolio-v2/architecture]] — arquitectura general del proyecto
-- Grafo Graphify: `~/Documents/Github/Portfolio-v2/docs/graph/graphify-out/GRAPH_REPORT.md` (nodo `components_hooks_theming_v2` + edges manuales que conectan el sistema con `app/globals.css`, `ProjectCard`, `ThemeSwitcher`, `ThemeToggle`, `BackgroundFX`, `useTheme`, `themeProvider`, `layout`)
+- Grafo Graphify: `~/Documents/Github/Portfolio-v2/docs/graphify/graphify-out/GRAPH_REPORT.md` (nodo `components_hooks_theming_v2` + edges manuales que conectan el sistema con `app/globals.css`, `ProjectCard`, `ThemeSwitcher`, `ThemeToggle`, `BackgroundFX`, `useTheme`, `themeProvider`, `layout`)

@@ -170,8 +170,8 @@ $$;
 ## 🔗 Conexiones
 
 - Implementado en: `src/services/data/site.ts`.
-- RPC: `portfolio.get_site_payload` (ver `docs/03-systems/db-supabase.md` para el SQL completo).
-- Documentación: `docs/03-systems/orquestador.md` (refactorizado para reflejar este approach).
+- RPC: `portfolio.get_site_payload` (ver `docs/systems/db-supabase.md` para el SQL completo).
+- Documentación: `docs/systems/orquestador.md` (refactorizado para reflejar este approach).
 - ADR relacionado: ADR-013 (tipado automático con `supabase gen types`).
 
 ## Próximos pasos

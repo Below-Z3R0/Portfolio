@@ -45,8 +45,9 @@ next-env.d.ts
 __pycache__/
 *.pyc
 
-# Graphify cache artifacts (el output principal ya esta trackeado)
-docs/graph/graphify-out/cache/
-docs/graph/graphify-out/.graphify_semantic_marker
+# Graphify: solo graph.html se commitea (el resto se regenera)
+docs/graphify/graphify-out/*
+!docs/graphify/graphify-out/graph.html
 
-docs/graph/graphify-out/
+# Agente: el AGENTS.md de Next no va en el repo
+AGENTS.md
