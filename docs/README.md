@@ -62,7 +62,7 @@ docs/
 │   └── _deprecated/                  # Patrones viejos, conservados por referencia
 │       └── orquestador-promise-all-pattern.md   # getGeneralData (17 queries) → reemplazado por site.ts
 └── decisions/                # ADRs
-    └── 024-rpc-get-site-payload.md   # RPC + cache vs Promise.all (2026-10-07)
+    └── rpc-get-site-payload.md   # RPC + cache vs Promise.all (2026-10-07)
 ├── issues/                  # Issues conocidos
 │   ├── issues.md                # Catálogo maestro de issues (#001-#027)
 │   └── testing-ci-deploy.md     # Gap documentado

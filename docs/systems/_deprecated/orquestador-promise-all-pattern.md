@@ -7,7 +7,7 @@ scope: project
 status: deprecated
 deprecated_on: 2026-10-07
 deprecated_by: services/data/site.ts (RPC + unstable_cache)
-replaced_by: ../orquestador.md + ../../../decisions/024-rpc-get-site-payload.md
+replaced_by: ../orquestador.md + ../../../decisions/rpc-get-site-payload.md
 tags: [deprecated, supabase, zod, schemas, parallel-queries, getGeneralData, portfolio-v2, system]
 verified_with: minimax-m3
 ---
@@ -16,7 +16,7 @@ verified_with: minimax-m3
 >
 > **No usar en código nuevo**. Para el flujo actual, ver:
 > - `../orquestador.md` (orquestador actual con RPC + cache)
-> - `../../../decisions/024-rpc-get-site-payload.md` (ADR con el rationale del cambio)
+> - `../../../decisions/rpc-get-site-payload.md` (ADR con el rationale del cambio)
 > - `../db-supabase.md` (DB + RPC actualizado, sin este patrón)
 
 ## 🎯 Por qué se deprecó
@@ -270,7 +270,7 @@ El RPC actual hace lo mismo pero en SQL: `get_site_payload(p_lang, p_keys)` → 
 
 - `../orquestador.md` — orquestador nuevo (`site.ts`)
 - `../db-supabase.md` — DB + RPC actualizado
-- `../../../decisions/024-rpc-get-site-payload.md` — ADR del refactor
+- `../../../decisions/rpc-get-site-payload.md` — ADR del refactor
 
 ## Deprecado por
 

@@ -331,7 +331,7 @@ export async function createClient() {
 >
 > - [`./orquestador.md`](./orquestador.md) — orquestador actual
 > - [`./_deprecated/orquestador-promise-all-pattern.md`](./_deprecated/orquestador-promise-all-pattern.md) — código del patrón viejo, conservado por referencia
-> - [`../decisions/024-rpc-get-site-payload.md`](../decisions/024-rpc-get-site-payload.md) — ADR del cambio
+> - [`../decisions/rpc-get-site-payload.md`](../decisions/rpc-get-site-payload.md) — ADR del cambio
 
 ## 🔗 Tipado end-to-end (de SQL a JSX)
 
