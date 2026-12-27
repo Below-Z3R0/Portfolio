@@ -519,7 +519,7 @@ Nueva entrada `[0.1.2]` con bullets `Fixed: mensajes de error en prod muestran d
 | --------------------------- | -------------------------------------- |
 | `src/app/error.tsx`         | patch (no rewrite)                     |
 | `src/services/data/site.ts` | patch (agregar failId al log + throw)  |
-| `docs/issues.md`  | marcar #4 + #5 como DONE, agregar #030 |
+| `docs/issues.md`            | marcar #4 + #5 como DONE, agregar #030 |
 | `CHANGELOG.md`              | nueva entrada `[0.1.2]`                |
 
 ### 🔭 Posibles ampliaciones (fuera del scope mínimo)

@@ -13,7 +13,7 @@
       "!.next",
       "!dist",
       "!build",
-      "!docs/graph/graphify-out"
+      "!docs/graphify/graphify-out"
     ]
   },
   "formatter": {

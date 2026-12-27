@@ -4,7 +4,7 @@
 
 **Personal portfolio — Next.js 16 + TypeScript + Tailwind v4 + Supabase + Motion**
 
-*"Modern stack. Personal brand. Production-ready architecture."*
+_"Modern stack. Personal brand. Production-ready architecture."_
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.2.6-000000?logo=nextdotjs)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19.2.4-61DAFB?logo=react)](https://react.dev)
@@ -51,17 +51,20 @@ El sitio está construido como un **Server Component orquestador** (`app/page.ts
 ## 🧩 Features
 
 ### Landing page
+
 - 7 secciones: Hero, Skills, Projects, AboutMe, Contact, Footer, Header.
 - Datos dinámicos desde Supabase (sin hardcodear en componentes).
 - Skeletons espejados durante la carga (mismo layout que la página real).
 
 ### Animaciones
+
 - `LazyMotion` con `domAnimation` (bundle reducido a 4.6KB vs 30KB de `framer-motion`).
 - 7 wrappers level-based reveal: `SectionReveal`, `TextReveal`, `SlideReveal`, `StaggerGroup`, `StaggerItem`, `EyebrowReveal`, `PopReveal`.
 - `<AnimatePresence>` en 3 modales (success, error, modal de proyecto) para exit animations.
 - Variants reutilizables (definidas una vez en `Animations.tsx`).
 
 ### Sistema de theming v2
+
 - 4 paletas configurables: `dark`, `light`, `rosepine-dark`, `rosepine-light`.
 - 36 CSS variables por paleta (background, card, popover, primary, accent, semantic states, borders, etc.).
 - Shadcn conventions: `{rol}` y `{rol}-foreground` (texto sobre el rol).
@@ -69,25 +72,26 @@ El sitio está construido como un **Server Component orquestador** (`app/page.ts
 - Script inline anti-flash (FOUC) en `<head>` para que el tema se aplique antes del primer paint.
 
 ### Sistema de assets dual
+
 - **Imágenes raster** (`<Image>` con custom loader que añade `?width=&quality=` a la URL de Supabase Storage).
 - **SVGs inline** con `ICON_REGISTRY` tipado (Zod `IconNameSchema` valida las keys).
 - **Barrel pattern** (`components.ts`) re-exporta todos los componentes; type helpers (`PortfolioClient`) dan tipos derivados del schema de Supabase.
 
 ## 🛠️ Stack tecnológico
 
-| Capa | Herramienta | Versión |
-|---|---|---|
-| Framework | Next.js (App Router + Turbopack + RSC) | 16.2.6 |
-| Lenguaje | TypeScript (strict) | 5.9.3 |
-| UI | React | 19.2.4 |
-| Styling | Tailwind CSS v4 (con `@theme` + tokens) | 4.3.0 |
-| Animations | Motion (LazyMotion + `domAnimation`) | 13.x |
-| Lint/Format | Biome | latest |
-| Runtime | Bun | latest |
-| Data | Supabase (Postgres + Auth + RPC + Storage) | cloud |
-| Forms | React Hook Form + Zod (resolver) | latest |
-| Email | EmailJS (client-side) | latest |
-| Fonts | Geist + Geist_Mono (via `next/font/google`) | latest |
+| Capa        | Herramienta                                 | Versión |
+| ----------- | ------------------------------------------- | ------- |
+| Framework   | Next.js (App Router + Turbopack + RSC)      | 16.2.6  |
+| Lenguaje    | TypeScript (strict)                         | 5.9.3   |
+| UI          | React                                       | 19.2.4  |
+| Styling     | Tailwind CSS v4 (con `@theme` + tokens)     | 4.3.0   |
+| Animations  | Motion (LazyMotion + `domAnimation`)        | 13.x    |
+| Lint/Format | Biome                                       | latest  |
+| Runtime     | Bun                                         | latest  |
+| Data        | Supabase (Postgres + Auth + RPC + Storage)  | cloud   |
+| Forms       | React Hook Form + Zod (resolver)            | latest  |
+| Email       | EmailJS (client-side)                       | latest  |
+| Fonts       | Geist + Geist_Mono (via `next/font/google`) | latest  |
 
 ## 🏗️ Arquitectura
 
@@ -157,27 +161,32 @@ Browser click en ProjectCard
 Patrón shadcn/Material 3: cada rol es un par `{rol}` y `{rol}-foreground` (texto sobre el rol). Variables incluyen: `background`, `card`, `popover`, `primary`, `accent`, semantic states (`destructive`, `warning`, `success`), borders, highlights.
 
 **Paleta `dark`** (default):
+
 - `bg-page: #000000`, `bg-card: #1a1a1a`, `bg-popover: #2a2a2a`
 - `primary: #9466ff` (violeta), `primary-foreground: #ffffff`
 - `destructive: #f87171`, `warning: #f59e0b`, `success: #34d399`
 
 **Paleta `light`**:
+
 - `bg-page: #ffffff`, `bg-card: #ededed`, `bg-popover: #e4e4e7`
 - `primary: #7c3aed`, `primary-foreground: #ffffff`
 
 **Paletas `rosepine-dark` y `rosepine-light`**: colores oficiales Rosepine (Noctalia shell theme).
 
 ### Tipografía
+
 - `Geist` (sans-serif) — para la UI general.
 - `Geist_Mono` (monospace) — disponible para bloques de código.
 - Carga optimizada vía `next/font/google` (self-host, sin CDN).
 
 ### Breakpoints custom
+
 - `qw`: 921px (desktop)
 - `ew`: 700px (tablet)
 - `ww`: 640px (mobile)
 
 ### Radios
+
 - `rounded-xl` (default para cards)
 - `rounded-2xl`, `rounded-3xl` (modales y containers)
 
@@ -195,14 +204,14 @@ NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=public_key_xxx
 
 ### Tablas de la BD (schema `portfolio`)
 
-| Tabla | Rol |
-|---|---|
-| `content_blocks` | Catálogo semántico de bloques editables |
-| `translations` | Contenido traducible (`lang_code` + `content jsonb`) |
-| `content_blocks_metadata` | Datos no traducibles (image_keys, links, flags) |
-| `general_data` | Datos globales (metadatos) |
-| `projects` | Catálogo de proyectos (content jsonb) |
-| `languages` | Catálogo de idiomas activos |
+| Tabla                     | Rol                                                  |
+| ------------------------- | ---------------------------------------------------- |
+| `content_blocks`          | Catálogo semántico de bloques editables              |
+| `translations`            | Contenido traducible (`lang_code` + `content jsonb`) |
+| `content_blocks_metadata` | Datos no traducibles (image_keys, links, flags)      |
+| `general_data`            | Datos globales (metadatos)                           |
+| `projects`                | Catálogo de proyectos (content jsonb)                |
+| `languages`               | Catálogo de idiomas activos                          |
 
 ### Flujo de fetch (genérico)
 
@@ -268,14 +277,14 @@ bun run dev
 
 ## 📜 Scripts disponibles
 
-| Script | Comando | Función |
-|---|---|---|
-| `dev` | `bun run dev` | Servidor de desarrollo con Turbopack |
-| `build` | `bun run build` | Build de producción |
-| `start` | `bun run start` | Sirve el build de producción |
-| `lint` | `bun run lint` | Biome check |
-| `format` | `bun run format` | Biome format con auto-fix |
-| `gen-types` | `bun run gen-types` | Regenera `src/types` desde Supabase |
+| Script      | Comando             | Función                              |
+| ----------- | ------------------- | ------------------------------------ |
+| `dev`       | `bun run dev`       | Servidor de desarrollo con Turbopack |
+| `build`     | `bun run build`     | Build de producción                  |
+| `start`     | `bun run start`     | Sirve el build de producción         |
+| `lint`      | `bun run lint`      | Biome check                          |
+| `format`    | `bun run format`    | Biome format con auto-fix            |
+| `gen-types` | `bun run gen-types` | Regenera `src/types` desde Supabase  |
 
 ## 🧪 Reporte de issues
 

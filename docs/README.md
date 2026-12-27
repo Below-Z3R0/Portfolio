@@ -6,21 +6,21 @@
 
 ## 🗺️ Mapa de sistemas
 
-| #   | Sistema                                                | Doc                                                                                                                   | Estado | Comunidad Graphify |
-| --- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | ------ | ------------------ |
-| 1   | Base de datos (Postgres schema + RLS + RPC)            | [db-supabase.md](./systems/db-supabase.md)                                                                         | ✅     | C3                 |
-| 2   | Carga de contenido (RPC + orquestador + cache)         | [orquestador.md](./systems/orquestador.md)                                                                         | ✅     | C2                 |
+| #   | Sistema                                                | Doc                                                                                                             | Estado | Comunidad Graphify |
+| --- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- | ------ | ------------------ |
+| 1   | Base de datos (Postgres schema + RLS + RPC)            | [db-supabase.md](./systems/db-supabase.md)                                                                      | ✅     | C3                 |
+| 2   | Carga de contenido (RPC + orquestador + cache)         | [orquestador.md](./systems/orquestador.md)                                                                      | ✅     | C2                 |
 | 3   | Theming v2 (4 paletas, 45 vars, shadcn conventions)    | [theming-v2-flow.md](./systems/theming-v2-flow.md) + [theming-system.md](./systems/theming-system.md)           | ✅     | C5, C7, C8         |
-| 4   | Motion (LazyMotion + 7 wrappers level-based)           | [motion-integration.md](./systems/motion-integration.md)                                                           | ✅     | C0                 |
+| 4   | Motion (LazyMotion + 7 wrappers level-based)           | [motion-integration.md](./systems/motion-integration.md)                                                        | ✅     | C0                 |
 | 5   | UI base (atoms + molecules + barrel)                   | [ui-base.md](./systems/ui-base.md) + [barrel-type-helpers.md](./systems/barrel-type-helpers.md)                 | ✅     | C0, C1             |
 | 6   | Modal + Form + EmailJS (3 modales con AnimatePresence) | [modal-form-emailjs.md](./systems/modal-form-emailjs.md) + [animate-presence.md](./systems/animate-presence.md) | ✅     | C0                 |
-| 7   | Sistema de Imágenes (dual: raster + SVG)               | [images-svg.md](./systems/images-svg.md)                                                                           | ✅     | C4, C10            |
-| 8   | Loading / Skeletons (6 archivos)                       | [loading-skeletons.md](./systems/loading-skeletons.md)                                                             | ✅     | C6                 |
-| 9   | Header / Navegación (mobile + desktop)                 | [header-nav.md](./systems/header-nav.md)                                                                           | ✅     | C0, C9             |
+| 7   | Sistema de Imágenes (dual: raster + SVG)               | [images-svg.md](./systems/images-svg.md)                                                                        | ✅     | C4, C10            |
+| 8   | Loading / Skeletons (6 archivos)                       | [loading-skeletons.md](./systems/loading-skeletons.md)                                                          | ✅     | C6                 |
+| 9   | Header / Navegación (mobile + desktop)                 | [header-nav.md](./systems/header-nav.md)                                                                        | ✅     | C0, C9             |
 | 10  | i18n (URL query param)                                 | [i18n.md](./systems/i18n.md) + [i18n-metadata-extensions.md](./systems/i18n-metadata-extensions.md)             | ✅     | C5                 |
 | 11  | SEO + metadata + next/font + ErrorBoundary             | [seo-metadata.md](./systems/seo-metadata.md) + [fonts-next-font.md](./systems/fonts-next-font.md)               | ✅     | C7                 |
-| 12  | Manejo de errores (data layer + ErrorBoundary)         | [error-handling.md](./systems/error-handling.md)                                                                   | ✅     | cross-cutting      |
-| 13  | Paleta Rosepine (referencia)                           | [color-palette-catalog.md](./systems/color-palette-catalog.md)                                                     | ✅     | —                  |
+| 12  | Manejo de errores (data layer + ErrorBoundary)         | [error-handling.md](./systems/error-handling.md)                                                                | ✅     | cross-cutting      |
+| 13  | Paleta Rosepine (referencia)                           | [color-palette-catalog.md](./systems/color-palette-catalog.md)                                                  | ✅     | —                  |
 
 ## 🏗️ God nodes (símbolos más conectados)
 
