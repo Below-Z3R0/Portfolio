@@ -30,8 +30,6 @@ export * from "./organims/ErrorPage";
 export * from "./organims/Footer";
 export * from "./organims/Header";
 export * from "./organims/HeroSection";
-export * from "./organims/IASection";
-export * from "./organims/OSSection";
 export * from "./organims/ProjectsSection";
 export * from "./organims/SkillsSection";
 

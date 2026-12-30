@@ -79,7 +79,7 @@ Conecta variables CSS crudas con utilities Tailwind:
   /* ... 45 aliases en total ... */
 
   /* Otros tokens no-color */
-  --font-display: "Inter", sans-serif;
+  --font-display: var(--font-geist-sans, ui-sans-serif), system-ui, sans-serif;
   --breakpoint-qw: 921px;
   --breakpoint-ew: 700px;
   --breakpoint-ww: 640px;
@@ -157,7 +157,7 @@ export function ThemeProvider({
     <NextThemesProvider
       {...props}
       enableSystem={false}
-      defaultTheme="dark"
+      defaultTheme="rosepine-dark"
       forcedTheme={undefined}
       themes={["light", "dark", "rosepine-dark", "rosepine-light"]}
     >
@@ -167,7 +167,9 @@ export function ThemeProvider({
 }
 ```
 
-> **⚠️ Inconsistencia detectada**: este wrapper dice `defaultTheme="dark"` + `enableSystem={false}`, pero en `layout.tsx` se usa con `attribute="class"` + `enableSystem` (boolean, default `true`) + `disableTransitionOnChange`. Lo correcto es unificar. **Pendiente para próxima iteración**.
+> **Resuelto**: el wrapper fija `enableSystem={false}`, `defaultTheme="rosepine-dark"` y `themes` después del `{...props}`, así que esos tres valores son siempre los mismos en todos los proyectos. `layout.tsx` pasa `attribute="class"` y `disableTransitionOnChange`.
+>
+> **Anti-FOUC**: no hay `<script>` propio en el layout — `next-themes` inyecta el suyo inline antes de los children del provider (lee `localStorage.theme`, valida contra `themes`, aplica la clase en `<html>` y setea `color-scheme`). El `suppressHydrationWarning` de `<html>` es necesario.
 
 **Por qué existe**: encapsula las 4 paletas (`themes=[...]`) en un solo lugar. Si agregás una paleta, solo este array cambia.
 
@@ -427,14 +429,14 @@ export const ThemeData: Theme[] = [
 
 ### ✅ Bug 1 — Inconsistencia entre `themeProvider.tsx` y `layout.tsx` (resuelto)
 
-**Estado anterior**: `themeProvider.tsx` decía `defaultTheme="dark"` + `enableSystem={false}`, pero `layout.tsx` pasaba `enableSystem` (default true) sin `defaultTheme`.
+**Estado anterior**: `themeProvider.tsx` decía `defaultTheme="rosepine-dark"` + `enableSystem={false}`, pero `layout.tsx` pasaba `enableSystem` (default true) sin `defaultTheme`.
 
 **Fix aplicado** en `layout.tsx`:
 
 ```tsx
 <ThemeProvider
     attribute="class"
-    defaultTheme="dark"
+    defaultTheme="rosepine-dark"
     enableSystem={false}
     themes={["light", "dark", "rosepine-dark", "rosepine-light"]}
     disableTransitionOnChange

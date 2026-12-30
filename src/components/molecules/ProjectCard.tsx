@@ -32,7 +32,7 @@ export function ProjectCard({
       className={`${project_data.meta.image_key !== undefined ? "max-h-220" : "qw:max-w-[47.9%] max-h-120"} mx-auto qw:h-95 w-full h-auto rounded-xl flex qw:flex-row flex-col-reverse justify-between p-5 bg-card border border-border shadow-lg transition-all ${project_data.meta.is_in_construction ? "hover:ring-1 hover:ring-destructive" : "hover:border-ring"}`}
     >
       <div
-        className={`${project_data.meta.image_key === undefined ? "" : "qw:w-[50%] "} h-full w-full flex flex-col mt-3 qw:mt-0 items-start gap-1`}
+        className={`${project_data.meta.image_key === undefined ? "" : "qw:w-[50%] "} h-full w-full flex flex-col mt-3 qw:mt-0 items-start gap-1 qw:pr-2`}
       >
         {project_data.meta.is_relevant && (
           <Title4
@@ -58,16 +58,20 @@ export function ProjectCard({
         <div className="flex flex-col gap-2 w-full">
           {/* Links GitHub / Live Demo — ahora con underline + iconos */}
           <div className="flex justify-start gap-3 mt-5">
-            <LinkButton
-              txtStyle={`text-sm hover:text-primary ${in_construction}`}
-              txt="Live Demo"
-              link={project_data.meta.link_live_demo}
-            />
-            <LinkButton
-              txtStyle={`text-sm hover:text-primary ${in_construction}`}
-              txt="GitHub"
-              link={project_data.meta.link_github}
-            />
+            {project_data.meta.link_live_demo && (
+              <LinkButton
+                txtStyle={`text-sm hover:text-primary ${in_construction}`}
+                txt="Live Demo"
+                link={project_data.meta.link_live_demo}
+              />
+            )}
+            {project_data.meta.link_github && (
+              <LinkButton
+                txtStyle={`text-sm hover:text-primary ${in_construction}`}
+                txt="GitHub"
+                link={project_data.meta.link_github}
+              />
+            )}
           </div>
 
           <div className="w-full flex justify-between items-center gap-3 mt-2">
@@ -95,9 +99,9 @@ export function ProjectCard({
                 </Button>
               ))}
             </div>
-            {/* Return button — más claro, siempre visible */}
+            {/* Return button — más claro, button desactivado (decicion temporal tomada posiblemente permatente)*/}
             <Button
-              buttonBody={`cursor-pointer h-9 px-4 rounded-full bg-popover border border-border transition-all duration-300 hover:border-primary hover:text-primary hover:shadow-[0_0_15px_rgba(139,92,246,0.2)] ${in_construction}`}
+              buttonBody={`cursor-pointer h-9 px-4 rounded-full bg-popover border border-border transition-all duration-300 hover:border-primary hover:text-primary hover:shadow-[0_0_15px_rgba(139,92,246,0.2)] ${in_construction} hidden`}
               txtStyle="text-[11px] font-bold uppercase tracking-widest"
               txt="↺ Reset"
               onClick={handleReset}
@@ -107,7 +111,7 @@ export function ProjectCard({
       </div>
 
       {project_data.meta.image_key && (
-        <div className="relative group qw:w-[47.9%] qw:h-full h-auto ">
+        <div className="relative group qw:w-[69%] qw:h-full h-auto ">
           <div
             className={`absolute inset-0 opacity-0 group-hover:blur-lg group-hover:opacity-65 z-0 ${project_data.meta.is_in_construction ? "group-hover:bg-destructive" : "group-hover:bg-accent"}`}
           />

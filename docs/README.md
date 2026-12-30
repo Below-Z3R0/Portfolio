@@ -21,6 +21,11 @@
 | 11  | SEO + metadata + next/font + ErrorBoundary             | [seo-metadata.md](./systems/seo-metadata.md) + [fonts-next-font.md](./systems/fonts-next-font.md)               | ✅     | C7                 |
 | 12  | Manejo de errores (data layer + ErrorBoundary)         | [error-handling.md](./systems/error-handling.md)                                                                | ✅     | cross-cutting      |
 | 13  | Paleta Rosepine (referencia)                           | [color-palette-catalog.md](./systems/color-palette-catalog.md)                                                  | ✅     | —                  |
+| 14  | Proyectos (pestañas DB, cards, metadata, iconos)       | [projects-section.md](./systems/projects-section.md)                                                            | ✅     | C0                 |
+
+## 🔎 Investigación
+
+- [portfolio-freelance.md](./research/portfolio-freelance.md) — capacidad de texto de la card, auditoría de diseño/copy y brechas para usarlo como freelance.
 
 ## 🏗️ God nodes (símbolos más conectados)
 
@@ -58,6 +63,7 @@ docs/
 │   ├── seo-metadata.md
 │   ├── fonts-next-font.md
 │   ├── error-handling.md
+│   ├── projects-section.md
 │   ├── barrel-type-helpers.md
 │   └── _deprecated/                  # Patrones viejos, conservados por referencia
 │       └── orquestador-promise-all-pattern.md   # getGeneralData (17 queries) → reemplazado por site.ts

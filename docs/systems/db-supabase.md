@@ -104,27 +104,31 @@ En vez de hardcodear el contenido en componentes (títulos, descripciones, links
 
 Cada contenido tiene una **clave semántica** en `content_blocks.key`:
 
-| `block_key`                         | Tabla                     | Schema Zod               | Aparece en     |
-| ----------------------------------- | ------------------------- | ------------------------ | -------------- |
-| `section.hero`                      | `translations`            | `HeroContentSchema`      | Hero           |
-| `section.hero`                      | `content_blocks_metadata` | `HeroMetadataSchema`     | Hero           |
-| `section.navbar`                    | `translations`            | `NavbarContentSchema`    | NavBar         |
-| `section.skills`                    | `translations`            | `SkillsContentSchema`    | Skills         |
-| `section.skills`                    | `content_blocks_metadata` | `SkillsMetadataSchema`   | Skills         |
-| `section.projects`                  | `translations`            | `ProjectsContentSchema`  | Projects       |
-| `section.aboutme`                   | `translations`            | `AboutMeContentSchema`   | AboutMe        |
-| `section.aboutme`                   | `content_blocks_metadata` | `AboutMeMetadataSchema`  | AboutMe        |
-| `section.contact`                   | `translations`            | `ContactContentSchema`   | Contact        |
-| `section.footer`                    | `translations`            | `FooterContentSchema`    | Footer         |
-| `general.contacts`                  | `content_blocks_metadata` | `GeneralContactsSchema`  | Hero / Contact |
-| `project.centeno-advisory`          | `translations`            | `ProjectItemSchema`      | Projects card  |
-| `project.centeno-advisory-db`       | `translations`            | `ProjectItemSchema`      | Projects card  |
-| `project.centeno-advisory-features` | `translations`            | `ProjectItemSchema`      | Projects card  |
-| `project.portfolio`                 | `translations`            | `ProjectItemSchema`      | Projects card  |
-| `project.nincy`                     | `translations`            | `ProjectItemSchema`      | Projects card  |
-| `project.{slug}` (× 5)              | `content_blocks_metadata` | `ProjectsMetadataSchema` | Projects card  |
+| `block_key`             | Tabla                     | Schema Zod               | Aparece en     |
+| ----------------------- | ------------------------- | ------------------------ | -------------- |
+| `section.hero`          | `translations`            | `HeroContentSchema`      | Hero           |
+| `section.hero`          | `content_blocks_metadata` | `HeroMetadataSchema`     | Hero           |
+| `section.navbar`        | `translations`            | `NavbarContentSchema`    | NavBar         |
+| `section.skills`        | `translations`            | `SkillsContentSchema`    | Skills         |
+| `section.skills`        | `content_blocks_metadata` | `SkillsMetadataSchema`   | Skills         |
+| `section.projects`      | `translations`            | `ProjectsContentSchema`  | Projects       |
+| `section.aboutme`       | `translations`            | `AboutMeContentSchema`   | AboutMe        |
+| `section.aboutme`       | `content_blocks_metadata` | `AboutMeMetadataSchema`  | AboutMe        |
+| `section.contact`       | `translations`            | `ContactContentSchema`   | Contact        |
+| `section.footer`        | `translations`            | `FooterContentSchema`    | Footer         |
+| `general.contacts`      | `content_blocks_metadata` | `GeneralContactsSchema`  | Hero / Contact |
+| `project.{slug}` (× 17) | `translations`            | `ProjectItemSchema`      | Projects card  |
+| `project.{slug}` (× 17) | `content_blocks_metadata` | `ProjectsMetadataSchema` | Projects card  |
 
-**Total de keys** = 8 content + 9 metadata = **17 queries en paralelo**.
+Los 17 slugs están en `PROJECT_SLUGS` (`src/services/data/site.ts`):
+`centeno-advisory`, `centeno-advisory-db`, `centeno-advisory-features`, `portfolio`, `dossier`, `iotic-corp`,
+`hermes-harness`, `b3l0w-kit`, `knowledge-resolver`, `b3l0w`, `b3l0w-cli`, `b3l0w-iso`, `boot-preview`, `argos`,
+`sonus`, `b3l0w-oracle`, `b3l0w-ort`.
+
+Cada metadata de proyecto trae `section` (`Web` · `Harness` · `Services` · `OS`), que es lo que filtran las pestañas de
+la sección. El detalle está en [projects-section.md](./projects-section.md).
+
+**Keys que pide el cliente**: 24 de content (7 sections + 17 projects) + 21 de metadata (4 + 17), todo en **1 RPC**.
 
 > **Diferencia importante**: `general.contacts` no es un bloque con `key="general.contacts"`, sino un row en `content_blocks_metadata` con `block_id` apuntando a `content_blocks` con `key="general"`. La convención "section.X" vs "general.X" se decide por prefijo.
 

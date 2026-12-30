@@ -96,18 +96,15 @@ En `globals.css`:
 }
 ```
 
-> **Issue**: el `--font-display` está **hardcoded a "Inter"** en `globals.css`, no a `var(--font-geist-sans)`. Esto significa que el theme v2 no usa la fuente Geist — usa Inter.
-
-**Fix planeado** (en `globals.css`):
-
-```css
-@theme {
-  --font-display: var(--font-geist-sans), "Inter", sans-serif;
-  --font-mono: var(--font-geist-mono), "Fira Code", monospace;
-}
-```
-
-> Una vez hecho, `<body className="font-display">` usará Geist.
+> **Issue (RESUELTO 2026-12-29)**: `--font-display` estaba hardcoded a `"Inter"` en `globals.css` y Inter no se cargaba (se descargaba Geist pero nadie la usaba) → caía a la sans del sistema. Ahora:
+>
+> ```css
+> @theme {
+>   --font-display: var(--font-geist-sans, ui-sans-serif), system-ui, sans-serif;
+> }
+> ```
+>
+> `<body className="font-display">` usa Geist. Verificado en el navegador: `getComputedStyle(body).fontFamily` → `Geist, "Geist Fallback", system-ui, sans-serif` y `document.fonts` con Geist en `loaded`.
 
 ## 📊 Subsets disponibles
 

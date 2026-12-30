@@ -20,7 +20,7 @@ export function HeroSection({ hero_data }: HeroSectionProps) {
             />
             <PopReveal delay={0.3}>
               <LinkButton
-                buttonBody="flex items-center rounded-full bg-primary-soft border border-border-glow h-8 pl-3 pr-4 transition-all hover:bg-primary-soft/60"
+                buttonBody="flex items-center rounded-full bg-primary-soft border border-border-glow p-3 transition-colors hover:bg-primary-soft/60"
                 txtStyle="text-xs font-semibold text-accent!"
                 link={hero_data.meta.contacts.linkedin.link}
                 txt={hero_data.data.workstatus}

@@ -11,7 +11,9 @@ tags: [seo, metadata, next-font, geist, error-boundary, app-error, layout, portf
 verified_with: minimax-m3
 ---
 
-> **TL;DR:** El sistema de SEO del portfolio es **mínimo** (sin `sitemap.xml`, sin `robots.txt`, sin `metadata` dinámica por idioma). Solo tiene `metadata` estática en `app/layout.tsx` (title + description), y `lang="en"` hardcoded en el `<html>` (aunque el sitio es bilingüe ES/EN). Las fuentes son `Geist` y `Geist_Mono` cargadas vía `next/font/google` (optimización built-in de Next.js). El ErrorBoundary vive en `app/error.tsx` y renderiza un `<ErrorPage>` molecule con un botón de retry que llama `reset()`. **Todo es client-side** y minimalista — coherente con la simplicidad del portfolio personal.
+> **TL;DR:** El SEO quedó completo (2026-12-29): `metadataBase` en `layout.tsx` (vía `SITE_URL` en `src/services/env.ts`, fallback `https://emmanueltech.vercel.app`) + `generateMetadata` por idioma en `app/page.tsx` (title, description, canonical, hreflang, OpenGraph y Twitter con `/og-image.jpg` 1200×630) + JSON-LD `Person` en la home. `src/proxy.ts` (el `middleware` de Next 16) pasa `?lang` como header `x-lang` y el `layout.tsx` async lo usa para `<html lang>`. `sitemap.ts` y `robots.ts` son estáticos. Las fuentes son `Geist` / `Geist_Mono` (`next/font/google`) y `--font-display` apunta a `var(--font-geist-sans)` (ya no a Inter, que no se cargaba). El ErrorBoundary sigue en `app/error.tsx`.
+
+> **Pendiente:** el documento describe el estado previo (metadata estática, `lang="en"`). Lo de abajo queda como referencia histórica del diagnóstico.
 
 ## 🎯 Filosofía: minimalismo consciente
 
@@ -66,7 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full text-[18px] leading-[145%] tracking-[0.18px] zoom-110 text-foreground bg-background font-display">
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="rosepine-dark"
           enableSystem={false}
           themes={["light", "dark", "rosepine-dark", "rosepine-light"]}
           disableTransitionOnChange

@@ -10,7 +10,7 @@
  * Sistema de theming v2 de portfolio-v2.
  *
  * 4 paletas: .dark, .light, .rosepine-dark, .rosepine-light
- * 45 variables CSS por paleta: ver docs/03-systems/theming-v2-flow.md
+ * 45 variables CSS por paleta: ver docs/systems/theming-v2-flow.md
  *
  * Archivos del sistema:
  *   - src/app/globals.css                 → 45 vars × 4 paletas + @theme + utility classes

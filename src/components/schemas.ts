@@ -91,17 +91,38 @@ export const ProjectsContentSchema = z.object({
     featured: z.string(),
     in_construction: z.string(),
   }),
+  // Pestañas de la seccion: key filtra los proyectos (meta.section), txt es la etiqueta visible.
+  sections: z.array(
+    z.object({
+      key: z.string(),
+      txt: z.string(),
+    }),
+  ),
 });
 
-// Los 5 projects del portfolio comparten este shape
+// Máximo que entra en la card (medido a 1440px: card con badge = 6 líneas). Lo que no entra va al modal.
+export const CARD_PARAGRAPH_MAX = 260;
+
+// Los projects del portfolio comparten este shape
 export const ProjectItemSchema = z.object({
-  paragraph: z.string().optional(),
+  paragraph: z
+    .string()
+    .max(
+      CARD_PARAGRAPH_MAX,
+      `La descripción de la card no puede pasar de ${CARD_PARAGRAPH_MAX} caracteres`,
+    )
+    .optional(),
   tecnologies: z.array(
     z.object({
       icon_key: IconNameSchema,
       name: z.string(),
       color: z.string(),
-      description: z.string(),
+      description: z
+        .string()
+        .max(
+          CARD_PARAGRAPH_MAX,
+          `La descripción de la tecnología no puede pasar de ${CARD_PARAGRAPH_MAX} caracteres`,
+        ),
     }),
   ),
   modal: z
@@ -191,8 +212,10 @@ export const AboutMeMetadataSchema = z.object({
 // Projects metadata: snake_case confirmado en BD oficial.
 export const ProjectsMetadataSchema = z.object({
   title: z.string(),
+  // Seccion a la que pertenece: debe coincidir con una key de section.projects.sections
+  section: z.string(),
   image_key: z.string().optional(),
-  link_github: z.string(),
+  link_github: z.string().nullable(),
   link_live_demo: z.string().nullable(),
   is_relevant: z.boolean().optional(),
   is_in_construction: z.boolean().optional(),

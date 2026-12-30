@@ -9,7 +9,6 @@ export function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
   }, []);
 
@@ -18,7 +17,7 @@ export function ThemeToggle() {
       <button
         type="button"
         aria-label="Cambiar tema"
-        className="p-2 text-muted-foreground hover:text-foreground hover:bg-hover rounded-md transition-all duration-200 border border-border border border-border"
+        className="p-2 text-muted-foreground hover:text-foreground hover:bg-hover rounded-md transition-all duration-200 border border-border"
       >
         <span className="size-5 inline-block" />
       </button>
@@ -31,7 +30,7 @@ export function ThemeToggle() {
       aria-label="Cambiar tema"
       svg={"daynight"}
       svgStyle="text-foreground"
-      buttonBody="p-2 text-muted-foreground hover:text-foreground hover:bg-hover rounded-md transition-all duration-200 border border"
+      buttonBody="p-2 text-muted-foreground hover:text-foreground hover:bg-hover rounded-md transition-all duration-200 border border-border"
     />
   );
 }

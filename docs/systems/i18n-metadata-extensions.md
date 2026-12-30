@@ -11,7 +11,7 @@ tags: [i18n, metadata, opengraph, html-lang, next-themes, portfolio-v2, extensio
 verified_with: minimax-m3
 ---
 
-> **TL;DR:** Este doc es una **extensión** de `sistema-i18n-multi-idioma.md`. Cubre cómo propagar el `?lang=` a 3 lugares que actualmente NO lo respetan: (1) `<html lang>` (siempre es `en`); (2) `metadata.title` y `description` (estáticos); (3) las URLs internas (los `<a href="#Home">` no preservan el lang). Es un issue separado del sistema de i18n principal porque requiere cambios en `app/layout.tsx` + `app/page.tsx` + un middleware opcional.
+> **TL;DR:** Este doc es una **extensión** de `sistema-i18n-multi-idioma.md`. Cubría cómo propagar el `?lang=` a 3 lugares que no lo respetaban: (1) `<html lang>`; (2) `metadata.title` y `description`; (3) las URLs internas. **Estado (2026-12-29): (1) y (2) RESUELTOS** — `src/proxy.ts` pone `x-lang` desde `?lang` y el `layout.tsx` async lee `headers()` para `<html lang>`; `generateMetadata` en `app/page.tsx` da title/description/OG por idioma. **Pendiente: (3)** los links internos `#Home` siguen sin preservar `?lang=`.
 
 ## 🎯 3 lugares que NO respetan `?lang=`
 

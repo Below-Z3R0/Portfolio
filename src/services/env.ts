@@ -77,3 +77,10 @@ export const emailJsEnv = {
     );
   },
 };
+
+/**
+ * URL pública del sitio, base de `metadataBase`, OG y sitemap.
+ * Variable opcional: sin ella cae al deploy de Vercel.
+ */
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://emmanueltech.vercel.app";

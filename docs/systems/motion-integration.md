@@ -58,7 +58,7 @@ Define **todo** el sistema de animación del proyecto:
 ```tsx
 <ThemeProvider
   attribute="class"
-  defaultTheme="dark"
+  defaultTheme="rosepine-dark"
   enableSystem={false}
   themes={["light", "dark", "rosepine-dark", "rosepine-light"]}
   disableTransitionOnChange

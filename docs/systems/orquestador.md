@@ -23,28 +23,29 @@ Sin él, cada componente haría su propio `await supabase.from(...)` + su propio
 - **Dev**: 1 query por request (sin cache, ves los cambios al instante).
 - **Prod**: 1 query cada 1 hora (cache compartido entre todos los usuarios).
 
-## 📁 El archivo completo (90 líneas)
+## 📁 El archivo completo (213 líneas)
 
 ```ts
-// src/services/data/site.ts
 import { unstable_cache } from "next/cache";
 import { z } from "zod";
 import {
-  HeroContentSchema,
-  NavbarContentSchema,
-  SkillsContentSchema,
   AboutMeContentSchema,
-  ProjectsContentSchema,
+  AboutMeMetadataSchema,
   ContactContentSchema,
   FooterContentSchema,
-  ProjectItemSchema,
-  HeroMetadataSchema,
-  SkillsMetadataSchema,
-  AboutMeMetadataSchema,
-  ProjectsMetadataSchema,
   GeneralContactsSchema,
+  type GeneralData,
+  HeroContentSchema,
+  HeroMetadataSchema,
+  NavbarContentSchema,
+  ProjectItemSchema,
+  ProjectsContentSchema,
+  ProjectsMetadataSchema,
+  SkillsContentSchema,
+  SkillsMetadataSchema,
 } from "@/components/schemas";
 import { createClient } from "@/services/supabase/server";
+import type { PortfolioClient } from "@/services/supabase/types/types.helper";
 
 const SitePayloadSchema = z.object({
   content: z.object({
@@ -59,7 +60,19 @@ const SitePayloadSchema = z.object({
     "project.centeno-advisory-db": ProjectItemSchema,
     "project.centeno-advisory-features": ProjectItemSchema,
     "project.portfolio": ProjectItemSchema,
-    "project.nincy": ProjectItemSchema,
+    "project.nextjs-template": ProjectItemSchema,
+    "project.dossier": ProjectItemSchema,
+    "project.hermes-harness": ProjectItemSchema,
+    "project.b3l0w-kit": ProjectItemSchema,
+    "project.knowledge-resolver": ProjectItemSchema,
+    "project.b3l0w": ProjectItemSchema,
+    "project.b3l0w-cli": ProjectItemSchema,
+    "project.b3l0w-iso": ProjectItemSchema,
+    "project.boot-preview": ProjectItemSchema,
+    "project.argos": ProjectItemSchema,
+    "project.sonus": ProjectItemSchema,
+    "project.b3l0w-oracle": ProjectItemSchema,
+    "project.b3l0w-ort": ProjectItemSchema,
   }),
   metadata: z.object({
     "section.hero": HeroMetadataSchema,
@@ -70,17 +83,76 @@ const SitePayloadSchema = z.object({
     "project.centeno-advisory-db": ProjectsMetadataSchema,
     "project.centeno-advisory-features": ProjectsMetadataSchema,
     "project.portfolio": ProjectsMetadataSchema,
-    "project.nincy": ProjectsMetadataSchema,
+    "project.nextjs-template": ProjectsMetadataSchema,
+    "project.dossier": ProjectsMetadataSchema,
+    "project.hermes-harness": ProjectsMetadataSchema,
+    "project.b3l0w-kit": ProjectsMetadataSchema,
+    "project.knowledge-resolver": ProjectsMetadataSchema,
+    "project.b3l0w": ProjectsMetadataSchema,
+    "project.b3l0w-cli": ProjectsMetadataSchema,
+    "project.b3l0w-iso": ProjectsMetadataSchema,
+    "project.boot-preview": ProjectsMetadataSchema,
+    "project.argos": ProjectsMetadataSchema,
+    "project.sonus": ProjectsMetadataSchema,
+    "project.b3l0w-oracle": ProjectsMetadataSchema,
+    "project.b3l0w-ort": ProjectsMetadataSchema,
   }),
 });
 
 export type SitePayload = z.infer<typeof SitePayloadSchema>;
 
+// Orden en el que se muestran los proyectos en la home.
+const PROJECT_SLUGS = [
+  "centeno-advisory",
+  "centeno-advisory-db",
+  "centeno-advisory-features",
+  "portfolio",
+  "nextjs-template",
+  "dossier",
+  "hermes-harness",
+  "b3l0w-kit",
+  "knowledge-resolver",
+  "b3l0w",
+  "b3l0w-cli",
+  "b3l0w-iso",
+  "boot-preview",
+  "argos",
+  "sonus",
+  "b3l0w-oracle",
+  "b3l0w-ort",
+] as const;
+
+/**
+ * Agrupa los errores de Zod por bloque de datos, para que el mensaje diga
+ * exactamente qué bloque (y qué campo) falló.
+ */
+export function describePayloadIssues(error: z.ZodError): string {
+  const porBloque = new Map<string, string[]>();
+
+  for (const issue of error.issues) {
+    const [root, bloque, ...campo] = issue.path.map(String);
+    const etiqueta = bloque
+      ? `${root || "payload"}."${bloque}"`
+      : root || "payload";
+    const detalle = campo.length
+      ? `${campo.join(".")}: ${issue.message}`
+      : issue.message;
+
+    const lineas = porBloque.get(etiqueta) ?? [];
+    lineas.push(`  - ${detalle}`);
+    porBloque.set(etiqueta, lineas);
+  }
+
+  return [...porBloque.entries()]
+    .map(([etiqueta, lineas]) => `${etiqueta}\n${lineas.join("\n")}`)
+    .join("\n");
+}
+
 const fetchPayload = async (
-  supabase: any,
+  supabase: PortfolioClient,
   lang: string,
 ): Promise<SitePayload> => {
-  // Solo pedimos al RPC las keys que nuestro schema conoce (seguridad + bytes)
+  // Solo pedimos al RPC las keys que nuestro schema conoce
   const allowedKeys = [
     ...Object.keys(SitePayloadSchema.shape.content.shape),
     ...Object.keys(SitePayloadSchema.shape.metadata.shape),
@@ -92,55 +164,80 @@ const fetchPayload = async (
   });
   if (error) throw new Error(`[site] RPC error: ${error.message}`);
 
-  // Validar content bloque por bloque (te dice exactamente cuál falló)
-  for (const [key, schema] of Object.entries(
-    SitePayloadSchema.shape.content.shape,
-  )) {
-    const value = data?.content?.[key];
-    if (value === undefined)
-      throw new Error(`[site] Missing content for "${key}"`);
-    const result = (schema as z.ZodType).safeParse(value);
-    if (!result.success) {
-      console.error(`[site] Content invalid for "${key}":`, result.error);
-      console.error(
-        `[site] Actual content for "${key}":`,
-        JSON.stringify(value, null, 2),
-      );
-      throw new Error(
-        `[site] Invalid content for "${key}": ${result.error.issues[0]?.message}`,
-      );
-    }
+  // Una sola validación: Zod reporta el path de cada issue y el helper
+  // lo agrupa por bloque ("content.\"section.hero\"").
+  const parsed = SitePayloadSchema.safeParse(data);
+  if (!parsed.success) {
+    throw new Error(
+      `[site] Payload inválido (lang=${lang}):\n${describePayloadIssues(parsed.error)}`,
+    );
   }
 
-  // Metadata es opcional por bloque
-  for (const [key, schema] of Object.entries(
-    SitePayloadSchema.shape.metadata.shape,
-  )) {
-    const value = data?.metadata?.[key];
-    if (value === undefined) continue;
-    const result = (schema as z.ZodType).safeParse(value);
-    if (!result.success) {
-      console.error(`[site] Metadata invalid for "${key}":`, result.error);
-      throw new Error(
-        `[site] Invalid metadata for "${key}": ${result.error.issues[0]?.message}`,
-      );
-    }
-  }
-
-  return SitePayloadSchema.parse(data);
+  return parsed.data;
 };
 
-// createClient() usa cookies() → debe correr FUERA del cache.
 export const getSiteData = async (
   lang: string = "es",
 ): Promise<SitePayload> => {
   const supabase = await createClient();
 
-  return unstable_cache(
-    async () => fetchPayload(supabase, lang),
-    ["site-payload", lang],
-    { revalidate: 3600, tags: [`site:${lang}`] },
-  )();
+  // En desarrollo, siempre ir a la BD (sin cache).
+  // En producción, cachear 1 hora con revalidateTag('site:<lang>') para invalidar.
+  const shouldCache = process.env.NODE_ENV === "production";
+
+  const fetcher = async () => fetchPayload(supabase, lang);
+
+  if (!shouldCache) {
+    return fetcher();
+  }
+
+  return unstable_cache(fetcher, ["site-payload", lang], {
+    revalidate: 3600,
+    tags: [`site:${lang}`],
+  })();
+};
+
+/**
+ * Arma la forma que espera cada sección de la home (props por sección).
+ * El mapeo payload -> bloques vive acá, no en page.tsx.
+ */
+const buildGeneralData = (payload: SitePayload): GeneralData => ({
+  navbar_section: { data: payload.content["section.navbar"].data },
+  hero_section: {
+    data: payload.content["section.hero"],
+    meta: {
+      general: payload.metadata["section.hero"],
+      contacts: payload.metadata["general.contacts"],
+    },
+  },
+  skills_section: {
+    data: payload.content["section.skills"],
+    meta: payload.metadata["section.skills"],
+  },
+  projects_section: payload.content["section.projects"],
+  aboutme_section: {
+    data: payload.content["section.aboutme"],
+    meta: payload.metadata["section.aboutme"],
+  },
+  contact_section: {
+    data: payload.content["section.contact"],
+    meta: Object.values(payload.metadata["general.contacts"]),
+  },
+  footer_section: {
+    data: payload.content["section.footer"],
+    meta: payload.content["section.navbar"].data,
+  },
+  projects_array: PROJECT_SLUGS.map((slug, index) => ({
+    key: index,
+    data: payload.content[`project.${slug}`],
+    meta: payload.metadata[`project.${slug}`],
+  })),
+});
+
+export const getGeneralData = async (
+  lang: string = "es",
+): Promise<GeneralData> => {
+  return buildGeneralData(await getSiteData(lang));
 };
 ```
 
@@ -168,22 +265,30 @@ const allowedKeys = [
 
 **Single source of truth**: las keys que el RPC trae son exactamente las que están en `SitePayloadSchema`. Si agregás una key al schema, se filtra automáticamente al RPC. Si no la agregás, no se transfiere al cliente.
 
-### Parte 3: Validación bloque por bloque
+### Parte 3: Una sola validación, error agrupado por bloque
 
 ```ts
-for (const [key, schema] of Object.entries(SitePayloadSchema.shape.content.shape)) {
-  const value = data?.content?.[key];
-  // ...
-  const result = (schema as z.ZodType).safeParse(value);
-  if (!result.success) {
-    console.error(`[site] Content invalid for "${key}":`, result.error);
-    console.error(`[site] Actual content:`, JSON.stringify(value, null, 2));
-    throw new Error(...);
-  }
+const parsed = SitePayloadSchema.safeParse(data);
+if (!parsed.success) {
+  throw new Error(
+    `[site] Payload inválido (lang=${lang}):\n${describePayloadIssues(parsed.error)}`,
+  );
 }
+return parsed.data;
 ```
 
-**Por qué no usar `SitePayloadSchema.parse(data)` directo**: porque tira un error genérico que no dice **qué key** falló. El loop te dice exactamente: `[site] Content invalid for "project.centeno-advisory-db": Expected string, received array`.
+`describePayloadIssues` recorre los `issues` de Zod (cada uno trae `path`, p. ej. `["content", "section.hero", "title"]`)
+y los agrupa por bloque:
+
+```
+[site] Payload inválido (lang=es):
+content."section.hero"
+  - paragraph_1: Invalid input: expected string, received undefined
+metadata."project.portfolio"
+  - link_github: Invalid input: expected string, received undefined
+```
+
+Un solo `safeParse` reemplaza los dos loops (content y metadata) y el `.parse()` final: Zod ya reporta el path completo.
 
 ### Parte 4: Cache condicional (dev sin cache, prod 1 hora)
 
@@ -267,7 +372,7 @@ $$;
                             ↓
 ┌──────────────────────────────────────────────────────────────┐
 │  2. Server Component (app/page.tsx)                          │
-│     const { content, metadata } = await getSiteData('es');   │
+│     const { hero_section, ... } = await getGeneralData('es') │
 └──────────────────────────────────────────────────────────────┘
                             ↓
 ┌──────────────────────────────────────────────────────────────┐
@@ -283,9 +388,9 @@ $$;
 ┌──────────────────────────────────────────────────────────────┐
 │  4. fetchPayload                                              │
 │     a. supabase.rpc('get_site_payload', { p_lang, p_keys })  │
-│     b. Loop sobre SitePayloadSchema.shape.content.shape      │
-│        → safeParse cada bloque → throw si falla              │
-│     c. SitePayloadSchema.parse(data) → tipo SitePayload      │
+│     b. SitePayloadSchema.safeParse(data) en una pasada       │
+│        → describePayloadIssues agrupa por bloque (path Zod)  │
+│     c. devuelve SitePayload tipado                           │
 └──────────────────────────────────────────────────────────────┘
                             ↓
 ┌──────────────────────────────────────────────────────────────┐
@@ -302,9 +407,9 @@ $$;
 └──────────────────────────────────────────────────────────────┘
                             ↓
 ┌──────────────────────────────────────────────────────────────┐
-│  7. Server Component arma props                              │
-│     hero_data = { data: content['section.hero'], meta: ... } │
-│     → <HeroSection hero_data={hero_data} />                  │
+│  7. getGeneralData (site.ts) arma props por sección          │
+│     buildGeneralData(): hero_section = { data, meta }        │
+│     → <HeroSection hero_data={hero_section} />               │
 └──────────────────────────────────────────────────────────────┘
 ```
 
@@ -313,22 +418,26 @@ $$;
 ```tsx
 // app/page.tsx (Server Component)
 export default async function Home({ searchParams }: PageProps) {
+  const resolvedParams = await searchParams;
   const currentLang = resolvedParams.lang || "es";
-  const { content, metadata } = await getSiteData(currentLang);
 
-  const hero_data = {
-    data: content["section.hero"],
-    meta: {
-      general: metadata["section.hero"],
-      contacts: metadata["general.contacts"],
-    },
-  };
+  const {
+    navbar_section,
+    hero_section,
+    skills_section,
+    projects_section,
+    projects_array,
+    aboutme_section,
+    contact_section,
+    footer_section,
+  } = await getGeneralData(currentLang);
 
-  return <HeroSection hero_data={hero_data} />;
+  return <HeroSection hero_data={hero_section} />;
 }
 ```
 
-**Single call to `getSiteData`** → todos los componentes reciben su data ya validada y cacheada.
+**`getGeneralData` arma las props por sección** (`buildGeneralData` en `site.ts`); `page.tsx` solo las pasa.
+Ver [projects-section.md](./projects-section.md) para `projects_section`/`projects_array`.
 
 ## 📈 Métricas
 
@@ -338,7 +447,7 @@ export default async function Home({ searchParams }: PageProps) {
 | Latencia típica (Supabase)              | 250-400ms                                | 50-150ms                                     |
 | Cache                                   | No                                       | Dev: ninguno · Prod: `unstable_cache` 1 hora |
 | Round-trips cuando hay cache hit (prod) | 17 (cada request)                        | 0 (servido por Next.js)                      |
-| Líneas de código (orquestador)          | 102                                      | 90                                           |
+| Líneas de código (orquestador)          | 102                                      | 213                                          |
 | Archivos del sistema                    | 3 (`generaldata.service.ts` + 2 helpers) | 1 (`site.ts`)                                |
 | Validación Zod                          | Por bloque, dentro del orquestador       | Declarativa con `z.object` anidado           |
 
@@ -376,11 +485,16 @@ export default async function Home({ searchParams }: PageProps) {
    }),
    ```
 
-4. **En `app/page.tsx`**:
+4. **En `site.ts`** (`buildGeneralData`) y **`app/page.tsx`**:
+
+   ```ts
+   // buildGeneralData(): sumar la sección a GeneralData
+   testimonials_section: payload.content["section.testimonials"],
+   ```
 
    ```tsx
-   const testimonials_data = { data: content["section.testimonials"] };
-   <TestimonialsSection testimonials_data={testimonials_data} />
+   const { testimonials_section } = await getGeneralData(currentLang);
+   <TestimonialsSection testimonials_data={testimonials_section} />
    ```
 
 5. **Invalidar cache en producción** (si querés ver el cambio antes de la hora):
@@ -394,24 +508,18 @@ export default async function Home({ searchParams }: PageProps) {
 
 ## 🚨 Manejo de errores
 
-El `fetchPayload` tiene **debug por bloque**:
+El `fetchPayload` valida una sola vez y agrupa los issues por bloque:
 
 ```
-[site] Content invalid for "project.centeno-advisory-db": {
-  _errors: [],
-  paragraph: { _errors: ['Expected string, received object'] },
-  ...
-}
-[site] Actual content for "project.centeno-advisory-db": {
-  "paragraph": { "text": "..." },
-  ...
-}
-Error: [site] Invalid content for "project.centeno-advisory-db": Expected string, received object
+[site] Payload inválido (lang=es):
+content."section.hero"
+  - paragraph_1: Invalid input: expected string, received undefined
+metadata."project.portfolio"
+  - link_github: Invalid input: expected string, received undefined
 ```
 
-**Tres cosas útiles en un solo log**: nombre del bloque, campo que falló + tipo esperado/recibido, valor real que llegó.
-
-Si Zod tira en runtime, el throw se traduce a `error.tsx` (Next.js error boundary).
+Cada línea dice el bloque (`content."section.hero"`), el campo (`paragraph_1`) y el tipo esperado.
+Si Zod falla en runtime, el throw se traduce a `error.tsx` (Next.js error boundary).
 
 ## 🔐 Seguridad: el parámetro `p_keys`
 
@@ -424,21 +532,15 @@ Si agregás un bloque a la DB sin tocar `SitePayloadSchema`, no se transfiere. S
 
 ## ⚠️ Issues conocidas
 
-### 1. Tipos del RPC son `any` hasta regenerar
+### 1. Tipos del RPC — resuelto
 
-```ts
-const fetchPayload = async (supabase: any, lang: string) => {
-  const { data, error } = await supabase.rpc('get_site_payload', { ... });
-```
-
-Por ahora uso `supabase: any` para evitar el error de tipos del RPC (los `Database` types no lo conocen todavía). Solución:
+`fetchPayload` recibe `supabase: PortfolioClient` (cliente tipado de `types.helper.ts`) y la RPC `get_site_payload`
+está en el tipo `Database`. Si se agrega una RPC nueva, regenerar:
 
 ```bash
 bunx supabase gen types typescript --project-id <ID> --schema portfolio \
   > src/services/supabase/types/types.ts
 ```
-
-Después se saca el `any` y se tipa correctamente.
 
 ### 2. Cache condicional ya está resuelto
 
@@ -451,7 +553,7 @@ Si querés forzar cache en dev (raro), levantá con `NODE_ENV=production bun run
 
 ### 3. No hay fallback de idioma
 
-Si `?lang=xx` no existe en la BD, el RPC devuelve `{}` para `content` y el loop tira `Missing content for "section.hero"`. La página rompe.
+Si `?lang=xx` no existe en la BD, el RPC devuelve `{}` y `safeParse` falla listando todos los bloques (agrupados por bloque). La página rompe.
 
 **Fix futuro**: en `app/page.tsx`, validar `currentLang` contra una lista permitida antes de llamar a `getSiteData`.
 

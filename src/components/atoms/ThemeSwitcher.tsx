@@ -14,8 +14,9 @@ export function ThemeSwitcher({
     <>
       <Button
         svg={"daynight"}
-        buttonBody="size-7 z-50 "
+        buttonBody="size-7 z-50"
         svgStyle="text-foreground hover:text-primary"
+        aria-label="Cambiar paleta"
         onClick={() => setIsOpen(!isOpen)}
       />
 

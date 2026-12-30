@@ -7,20 +7,22 @@
 
 ## 🟢 Prioridad CRÍTICA (afecta funcionalidad core)
 
-### #001 — `<html lang="en">` hardcoded
+### #001 — `<html lang="en">` hardcoded — RESUELTO
 
 - **Sistema**: i18n + SEO
 - **Archivos**: `app/layout.tsx:26`
 - **Impacto**: SEO indexa el sitio como English, screen readers leen con pronunciation de English, OpenGraph `og:locale` incorrecto, browsers ofrecen traducción al inglés cuando está en español.
 - **Fix**: middleware + leer `x-language` en `RootLayout` (cubierto en `sistema-i18n-metadata-extensions.md`).
+- **Estado**: resuelto — `src/proxy.ts` (Next 16: el archivo `middleware` ahora se llama `proxy`) pone el header `x-lang` desde `?lang`; `layout.tsx` lo lee con `headers()` y emite `<html lang="es|en">` en SSR.
 - **Esfuerzo**: 30 min.
 
-### #002 — `metadata.title` y `description` estáticos
+### #002 — `metadata.title` y `description` estáticos — RESUELTO
 
 - **Sistema**: SEO + i18n
 - **Archivos**: `app/layout.tsx:18-21`
 - **Impacto**: compartir en redes sociales siempre muestra "Emmanuel.dev" sin importar el idioma.
 - **Fix**: `generateMetadata` async con `searchParams.lang` (cubierto en `sistema-i18n-metadata-extensions.md`).
+- **Estado**: resuelto — `generateMetadata` en `app/page.tsx` devuelve título/description/OG/twitter por idioma; `metadataBase` en `layout.tsx` y `SITE_URL` en `src/services/env.ts`.
 - **Esfuerzo**: 1 hora.
 
 ### #003 — No hay tests, CI ni deploy explícito
@@ -121,13 +123,12 @@
 - **Fix**: eliminar del barrel y de `generaldata.service.ts` (las líneas comentadas).
 - **Esfuerzo**: 10 min.
 
-### #015 — `themeProvider` y `layout.tsx` tienen defaults conflictivos
+### #015 — `themeProvider` y `layout.tsx` tienen defaults conflictivos — RESUELTO
 
 - **Sistema**: theming
-- **Archivos**: `src/components/hooks/themeProvider.tsx`, `app/layout.tsx:33-39`
-- **Impacto**: el wrapper pasa `defaultTheme="dark"`, `enableSystem={false}`. El layout pasa `enableSystem` (default true). El sistema real es mezclado.
-- **Fix**: unificar la config. Recomendar borrar `themeProvider.tsx` y usar `NextThemesProvider` directo en `layout.tsx` con todas las props inline.
-- **Esfuerzo**: 15 min.
+- **Archivos**: `src/components/hooks/themeProvider.tsx`, `app/layout.tsx`
+- **Impacto**: el wrapper pasa `enableSystem={false}`, `defaultTheme="rosepine-dark"` y `themes` después del `{...props}` (siempre ganan). El layout pasa `attribute="class"` + `disableTransitionOnChange`. `defaultTheme` del layout quedo en `rosepine-dark` para que no contradiga (antes decia `dark`).
+- **Estado**: resuelto — un solo default (`rosepine-dark`) en provider, layout, `useTheme` y `ThemeSwitcher`.
 
 ## 🔵 Prioridad BAJA (afecta UX o polish)
 
@@ -147,12 +148,13 @@
 - **Fix**: leer el media query en `layout.tsx` y pasar a `ThemeProvider` y modales.
 - **Esfuerzo**: 1 hora.
 
-### #018 — No hay `sitemap.xml` ni `robots.txt`
+### #018 — No hay `sitemap.xml` ni `robots.txt` — RESUELTO
 
 - **Sistema**: SEO
 - **Archivos**: no existen
 - **Impacto**: Google no puede indexar bien.
 - **Fix**: `app/sitemap.ts` + `app/robots.ts` (Next.js 16 conventions).
+- **Estado**: resuelto — `src/app/sitemap.ts` (es/en con `hreflang` + x-default) y `src/app/robots.ts`.
 - **Esfuerzo**: 30 min.
 
 ### #019 — No hay i18n de strings UI (botones, labels)
